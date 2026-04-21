@@ -2,139 +2,389 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Выбери свою точку в Росмэн</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкеты в Росмен</title>
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5e6d3;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        h1 {
-            margin: 30px 0 20px;
-            text-align: center;
-        }
-
-        .container {
-            width: 92%;
-            max-width: 900px;
-            padding-bottom: 40px;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            margin: 8px 0;
-            padding: 14px;
-            text-align: center;
-            background-color: #ff8c00;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: 0.2s;
+            padding: 0;
             box-sizing: border-box;
         }
-
-        .btn:hover {
-            background-color: #e67600;
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F5E6D3; /* Бежевый фон */
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FF8C42;
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .search-box {
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #FF8C42;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: #FFF;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: #E6732E;
+        }
+        
+        .counter {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .buttons-grid {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .address-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            background-color: #FF8C42; /* Оранжевый цвет кнопки */
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .address-btn:hover {
+            background-color: #E6732E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .address-btn:active {
+            transform: translateY(0);
+        }
+        
+        .address-btn .region {
+            font-weight: 700;
+            color: #FFF;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .address-btn .street {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.95;
+            font-weight: normal;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .address-btn {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .address-btn .region {
+                font-size: 0.95rem;
+            }
+            
+            .address-btn .street {
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <header>
+            <h1>📖 Анкеты в Росмен</h1>
+            <p class="subtitle">Выберите удобный пункт для заполнения анкеты</p>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск по городу или адресу...">
+        </div>
+        
+        <div class="counter" id="counter">Всего пунктов: 42</div>
+        
+        <div class="buttons-grid" id="buttonsGrid">
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1234&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="домодедово кирова">
+                <span class="region">Московская обл., Домодедово</span>
+                <span class="street">ул. Кирова, стр. 28</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1255&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="троицк калужское шоссе">
+                <span class="region">Московская обл., Троицк</span>
+                <span class="street">Калужское шоссе, 42-й км, 6</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1256&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="истра московская">
+                <span class="region">Московская обл., Истра</span>
+                <span class="street">Московская ул., стр. 61</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1260&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="серпуховский борисово">
+                <span class="region">Московская обл., Серпуховский р-н</span>
+                <span class="street">д. Борисово, д. 111А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1261&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="балашиха саввино пригородная">
+                <span class="region">Московская обл., Балашиха</span>
+                <span class="street">мкр. Саввино, Пригородная ул., стр. 90</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1271&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="ульяновск олимпийский">
+                <span class="region">Ульяновск</span>
+                <span class="street">Олимпийский проспект, 6</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1286&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="нижний новгород родионова">
+                <span class="region">Нижний Новгород</span>
+                <span class="street">ул. Родионова, 200</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1287&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="нижний новгород ореховская">
+                <span class="region">Нижний Новгород</span>
+                <span class="street">Ореховская ул., д. 15, к. 1</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1296&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="альметьевск ленина">
+                <span class="region">Альметьевск</span>
+                <span class="street">ул. Ленина, д. 132</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1300&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="елино">
+                <span class="region">Московская обл.</span>
+                <span class="street">д. Елино, 20, корп. 2</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1313&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="нижний тагил уральский">
+                <span class="region">Нижний Тагил</span>
+                <span class="street">Уральский пр., д. 75</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1314&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="томск мира">
+                <span class="region">Томск</span>
+                <span class="street">пр. Мира, 30</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1320&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="пенза строителей">
+                <span class="region">Пенза</span>
+                <span class="street">пр. Строителей, д. 2Б</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1330&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="наро-фоминск свобода">
+                <span class="region">Московская обл., Наро-Фоминск</span>
+                <span class="street">пл. Свободы, 2, к. ч1</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1337&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="ульяновск созидателей">
+                <span class="region">Ульяновск</span>
+                <span class="street">пр. Созидателей, 112</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1343&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="видное старо-нагорная">
+                <span class="region">Московская обл., Видное</span>
+                <span class="street">Старо-Нагорная ул., 20</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1356&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="великий новгород великая">
+                <span class="region">Великий Новгород</span>
+                <span class="street">ул. Великая, д. 22А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1366&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="пушкинский тарасовская">
+                <span class="region">Московская обл., Пушкинский р-н</span>
+                <span class="street">Б. Тарасовская ул., стр. 2</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1367&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="сыктывкар октябрьский">
+                <span class="region">Сыктывкар</span>
+                <span class="street">Октябрьский пр., 141</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1368&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="калуга грабцевское">
+                <span class="region">Калуга</span>
+                <span class="street">Грабцевское ш., 59</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1369&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="майкоп степная">
+                <span class="region">Майкоп</span>
+                <span class="street">ул. Степная, 190</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1381&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="юрга кузбасский волгоградская">
+                <span class="region">Юрга</span>
+                <span class="street">Кузбасский пр., Волгоградская ул., д. 29</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1382&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="петергоф гостилицкое">
+                <span class="region">Ленинградская обл., Петергоф</span>
+                <span class="street">Гостилицкое ш., 58, лит. А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1385&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="нижний новгород коминтерна">
+                <span class="region">Нижний Новгород</span>
+                <span class="street">ул. Коминтерна, д. 11</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1389&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="балаково комарова">
+                <span class="region">Балаково, Саратовская обл.</span>
+                <span class="street">ул. Комарова, д. 117</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1395&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="курган коли мяготина">
+                <span class="region">Курган</span>
+                <span class="street">ул. Коли Мяготина, д. 8</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1397&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="кингисепп крикковское">
+                <span class="region">Ленинградская обл., Кингисепп</span>
+                <span class="street">Крикковское ш., 69</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1402&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="балашиха энтузиастов">
+                <span class="region">Московская обл., Балашиха</span>
+                <span class="street">ш. Энтузиастов, 80</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1403&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="сосновый бор александрова">
+                <span class="region">Ленинградская обл., Сосновый Бор</span>
+                <span class="street">ул. Академика Александрова, 2</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1405&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="колпино тельмана">
+                <span class="region">Ленинградская обл., Колпино</span>
+                <span class="street">п. Тельмана, 2Б, лит. А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1409&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="сергиев посад новоугличское">
+                <span class="region">Московская обл., Сергиев Посад</span>
+                <span class="street">Новоугличское ш., 85</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1416&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="коломна астахова">
+                <span class="region">Московская обл., Коломна</span>
+                <span class="street">ул. Астахова, 4, к. 4</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1435&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="луховицы пушкина">
+                <span class="region">Московская обл., Луховицы</span>
+                <span class="street">ул. Пушкина, 125Б</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1437&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="кострома давыдовский">
+                <span class="region">Кострома</span>
+                <span class="street">мкр-н Давыдовский-3, 11, пом. 1</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1438&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="тольятти громовой">
+                <span class="region">Тольятти</span>
+                <span class="street">ул. Громовой, д. 25, 15А, 20А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1452&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="всеволожск дорога жизни">
+                <span class="region">Ленинградская обл., Всеволожск</span>
+                <span class="street">ш. Дорога Жизни, д. 6</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=1453&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="шахты александровск-грушевский">
+                <span class="region">Шахты</span>
+                <span class="street">Александровск-Грушевский пр-кт, д. 13</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=4655&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="мытищи шолохово дмитровское">
+                <span class="region">Московская обл., Мытищи</span>
+                <span class="street">д. Шолохово, Дмитровское ш., 10</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=4657&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="димитров бирлово поле">
+                <span class="region">Московская обл., Дмитров</span>
+                <span class="street">ул. Бирлово Поле, д. 1А</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=15316&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="отрадное автодорожная">
+                <span class="region">Воронежская обл., п. Отрадное</span>
+                <span class="street">Автодорожная ул., зд. 11</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=15318&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="тамбов чичерина">
+                <span class="region">Тамбов</span>
+                <span class="street">ул. Чичерина, д. 3</span>
+            </a>
+            <a href="optimum://external?ServerID=81&ProjectID=1&PointID=15364&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su" class="address-btn" data-search="березники мира">
+                <span class="region">Пермский край, Березники</span>
+                <span class="street">ул. Мира, д. 82</span>
+            </a>
+        </div>
+        
+        <footer>
+            <p>© 2026 Анкеты в Росмен </p>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #888;">
+                ⚠️ Для работы кнопок необходимо установленное приложение Optimum
+            </p>
+        </footer>
+    </div>
 
-<h1>Выбери свою точку в Росмэн</h1>
-
-<div class="container">
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E7A9E4B2-8C3D-4F1A-9B6E-2C5D8A7F1B3E&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. Домодедово г, Кирова ул. стр.28</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F3B8C1D2-4E5A-4B6C-8D9E-1A2B3C4D5E6F&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. Троицк г. Калужское шоссе 42-й км 6</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. г Истра Московская ул. стр. 61</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B5C6D7E8-F9A0-4B1C-8D2E-3F4A5B6C7D8E9&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. Серпуховский р-н, Борисово д. 111 А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C9D0E1F2-A3B4-4C5D-8E6F-7A8B9C0D1E2F3&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. г.Балашиха, мкр Саввино Пригородная ул. стр.90</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D1E2F3A4-B5C6-4D7E-8F9A-0B1C2D3E4F5A6&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Ульяновск г. Олимпийский проспект 6</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E3F4A5B6-C7D8-4E9F-0A1B-2C3D4E5F6A7B8&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Нижний Новгород г. Родионова ул. 200</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F5A6B7C8-D9E0-4F1A-2B3C-4D5E6F7A8B9C0&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Нижний Новгород Ореховская ул., д.15 к.1</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A7B8C9D0-E1F2-4A3B-4C5D-6E7F8A9B0C1D2&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Альметьевск г. Ленина ул. д. 132</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B9C0D1E2-F3A4-4B5C-6D7E-8F9A0B1C2D3E4&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Московская обл. д. Елино 20, корп.2</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C1D2E3F4-A5B6-4C7D-8E9F-0A1B2C3D4E5F6&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Нижний Тагил г. Уральский пр. д. 75</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D3E4F5A6-B7C8-4D9E-0F1A-2B3C4D5E6F7A8&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Томск г. пр. Мира 30</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E5F6A7B8-C9D0-4E1A-2B3C-4D5E6F7A8B9C0&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Пенза г. пр. Строителей д. 2 Б</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F7A8B9C0-D1E2-4F3A-4B5C-6D7E8F9A0B1C2&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Наро-Фоминск пл. Свободы 2, к.ч1</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A9B0C1D2-E3F4-4A5B-6C7D-8E9F0A1B2C3D4&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Ульяновск г. Созидателей пр. 112</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B1C2D3E4-F5A6-4B7C-8D9E-0F1A2B3C4D5E6&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Видное г. Старо-Нагорная ул. 20</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C3D4E5F6-A7B8-4C9D-0E1F-2A3B4C5D6E7F8&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Великий Новгород г. Великая ул. 22А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D5E6F7A8-B9C0-4D1E-2F3A-4B5C6D7E8F9A0&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Пушкинский р-н Б. Тарасовская ул. стр.2</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E7F8A9B0-C1D2-4E3F-4A5B-6C7D8E9F0A1B2&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Сыктывкар г. Октябрьский пр. 141</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F9A0B1C2-D3E4-4F5A-6B7C-8D9E0F1A2B3C4&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Калуга г. Грабцевское ш. 59</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A0B1C2D3-E4F5-4A6B-7C8D-9E0F1A2B3C4D5&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Майкоп г. Степная ул. 190</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B2C3D4E5-F6A7-4B8C-9D0E-1F2A3B4C5D6E7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Юрга г. Кузбасский пр. Волгоградская ул. 29</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C4D5E6F7-A8B9-4C0D-1E2F-3A4B5C6D7E8F9&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Петергоф г. Гостилицкое ш. 58 лит А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D6E7F8A9-B0C1-4D2E-3F4A-5B6C7D8E9F0A1&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Нижний Новгород г. Коминтерна ул. 11</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E8F9A0B1-C2D3-4E4F-5A6B-7C8D9E0F1A2B3&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Балаково г. Комарова ул. 117</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F0A1B2C3-D4E5-4F6A-7B8C-9D0E1F2A3B4C5&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Курган г. Коли Мяготина ул. 8</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A2B3C4D5-E6F7-4A8B-9C0D-1E2F3A4B5C6D7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Кингисепп г. Крикковское ш. 69</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B4C5D6E7-F8A9-4B0C-1D2E-3F4A5B6C7D8E9&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Балашиха г. Энтузиастов ш. 80</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C6D7E8F9-A0B1-4C2D-3E4F-5A6B7C8D9E0F1&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Сосновый бор г. Академика Александрова ул. 2</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D8E9F0A1-B2C3-4D4E-5F6A-7B8C9D0E1F2A3&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Колпино п. Тельмана 2Б лит А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E0F1A2B3-C4D5-4E6F-7A8B-9C0D1E2F3A4B5&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Сергиев Посад г. Новоугличское ш. 85</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F2A3B4C5-D6E7-4F8A-9B0C-1D2E3F4A5B6C7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Коломна г. Астахова ул. 4 к.4</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A4B5C6D7-E8F9-4A0B-1C2D-3E4F5A6B7C8D9&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Луховицы г. Пушкина ул. 125Б</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B6C7D8E9-F0A1-4B2C-3D4E-5F6A7B8C9D0E1&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Кострома г. Давыдовский-3 11 пом.1</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C8D9E0F1-A2B3-4C4D-5E6F-7A8B9C0D1E2F3&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Тольятти г. Громовой 25 15А 20А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D0E1F2A3-B4C5-4D6E-7F8A-9B0C1D2E3F4A5&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Всеволожск г. Дорога Жизни 6</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=E2F3A4B5-C6D7-4E8F-9A0B-1C2D3E4F5A6B7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Шахты г. Александровск-Грушевский пр-кт 13</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=F4A5B6C7-D8E9-4F0A-1B2C-3D4E5F6A7B8C9&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Мытищи г. Шолохово Дмитровское ш. 10</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=A6B7C8D9-E0F1-4A2B-3C4D-5E6F7A8B9C0D1&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Дмитров г. Бирлово Поле 1А</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=B8C9D0E1-F2A3-4B4C-5D6E-7F8A9B0C1D2E3&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Воронеж п. Отрадное Автодорожная ул. 11</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=C0D1E2F3-A4B5-4C6D-7E8F-9A0B1C2D3E4F5&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Тамбов г. Чичерина ул. 3</a>
-
-<a class="btn" href="optimum://external?ServerID=81&ProjectID=1&PointID=D2E3F4A5-B6C7-4D8E-9F0A-1B2C3D4E5F6A7&OptimumUserId=974178ed-0fe7-41d0-8e9f-773439de17ba&ReverseURL=https://ofrs.su">Березники г. Мира ул. 82</a>
-
-</div>
-
+    <script>
+        // Поиск по адресам
+        const searchInput = document.getElementById('searchInput');
+        const buttons = document.querySelectorAll('.address-btn');
+        const counter = document.getElementById('counter');
+        
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+            
+            buttons.forEach(btn => {
+                const searchText = btn.getAttribute('data-search');
+                if (searchText.includes(query)) {
+                    btn.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    btn.classList.add('hidden');
+                }
+            });
+            
+            counter.textContent = `Найдено: ${visibleCount} из ${buttons.length}`;
+        });
+        
+        // Обработка кликов для кастомных протоколов
+        document.querySelectorAll('.address-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('optimum://')) {
+                    window.location.href = href;
+                    setTimeout(() => {
+                        if (!document.hidden) {
+                            console.log('💡 Если приложение не открылось, проверьте установку Optimum');
+                        }
+                    }, 2000);
+                }
+            });
+        });
+    </script>
 </body>
 </html>
